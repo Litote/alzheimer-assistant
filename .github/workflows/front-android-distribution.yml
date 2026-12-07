@@ -30,13 +30,13 @@ jobs:
           persist-credentials: false
 
       # The project targets Java 17 (see build.gradle.kts)
-      - uses: Litote/ci/.github/actions/setup-gradle@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+      - uses: Litote/ci/.github/actions/setup-gradle@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           java-version: '17'
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
 
       - name: Setup Flutter
-        uses: Litote/ci/.github/actions/setup-flutter@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+        uses: Litote/ci/.github/actions/setup-flutter@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           working-directory: front
 
