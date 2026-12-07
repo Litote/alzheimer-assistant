@@ -11,7 +11,7 @@ jobs:
   pr-title:
     permissions:
       pull-requests: read
-    uses: Litote/ci/.github/workflows/pr-title.yml@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+    uses: Litote/ci/.github/workflows/pr-title.yml@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
 
   # Called on every pull request: a required check of a job skipped here would stay pending
   commit-guard:
@@ -19,6 +19,6 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: Litote/ci/.github/workflows/dependabot-commit-guard.yml@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+    uses: Litote/ci/.github/workflows/dependabot-commit-guard.yml@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
     with:
       allowed-paths: ^$
