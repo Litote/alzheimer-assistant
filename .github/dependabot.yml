@@ -41,6 +41,12 @@ updates:
       day: monday
     cooldown:
       default-days: 7
+    # Most fixes need the same firebase-tools update: a single PR instead of one per vulnerable package
+    groups:
+      firebase-cli-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
     # Only firebase-tools itself: its transitive dependencies follow its releases
     allow:
       - dependency-type: direct
