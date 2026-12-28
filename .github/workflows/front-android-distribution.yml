@@ -92,10 +92,10 @@ jobs:
             --dart-define-from-file=secrets.json
 
       # ── Upload to Firebase App Distribution ──────────────────────────────────
-      # Pinned by .github/firebase-tools/package-lock.json. --ignore-scripts:
+      # Pinned by tools/firebase/package-lock.json. --ignore-scripts:
       # the dependencies' install scripts never run; the CLI does not need them.
       - name: Install Firebase CLI
-        working-directory: .github/firebase-tools
+        working-directory: tools/firebase
         run: npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Upload to Firebase App Distribution
@@ -108,7 +108,7 @@ jobs:
         run: |
           export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-sa.json"
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$GOOGLE_APPLICATION_CREDENTIALS"
-          "$GITHUB_WORKSPACE/.github/firebase-tools/node_modules/.bin/firebase" appdistribution:distribute \
+          "$GITHUB_WORKSPACE/tools/firebase/node_modules/.bin/firebase" appdistribution:distribute \
             build/app/outputs/flutter-apk/app-release.apk \
             --app "$FIREBASE_ANDROID_APP_ID" \
             --groups "$FIREBASE_TESTER_GROUPS" \
