@@ -36,7 +36,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
-      - uses: Litote/ci/.github/actions/detect-changes@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+      - uses: Litote/ci/.github/actions/detect-changes@f8f35c64a31c39e7532fffd61a662f5c8a178687 # v0.21.0
         if: github.event_name == 'pull_request'
         id: detect-changes
         with:
@@ -57,16 +57,16 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: Litote/ci/.github/actions/setup-gradle@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+      - uses: Litote/ci/.github/actions/setup-gradle@f8f35c64a31c39e7532fffd61a662f5c8a178687 # v0.21.0
         with:
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
 
       - name: Setup Flutter
-        uses: Litote/ci/.github/actions/setup-flutter@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+        uses: Litote/ci/.github/actions/setup-flutter@f8f35c64a31c39e7532fffd61a662f5c8a178687 # v0.21.0
         with:
           working-directory: front
 
-      - uses: Litote/ci/.github/actions/detect-changes@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+      - uses: Litote/ci/.github/actions/detect-changes@f8f35c64a31c39e7532fffd61a662f5c8a178687 # v0.21.0
         id: detect-changes
         with:
           pattern: '\.(dart|yaml|yml|toml|kts|gradle)$'

@@ -13,4 +13,4 @@ jobs:
       actions: write
       contents: write
       pull-requests: write
-    uses: Litote/ci/.github/workflows/flutter-update-goldens.yml@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+    uses: Litote/ci/.github/workflows/flutter-update-goldens.yml@f8f35c64a31c39e7532fffd61a662f5c8a178687 # v0.21.0
