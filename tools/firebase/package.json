@@ -3,6 +3,6 @@
   "private": true,
   "description": "Firebase CLI used by the front-android-distribution workflow",
   "dependencies": {
-    "firebase-tools": "15.35.0"
+    "firebase-tools": "16.0.1"
   }
 }
