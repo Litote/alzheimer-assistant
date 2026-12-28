@@ -40,7 +40,8 @@ jobs:
         if: github.event_name == 'pull_request'
         id: detect-changes
         with:
-          pattern: '^front/|^build\.gradle\.kts$|^\.github/'
+          # The root Gradle files too: this job is the only one that runs the root build
+          pattern: '^front/|^(build|settings)\.gradle\.kts$|^gradle\.properties$|^gradle/|^gradlew|^\.github/'
 
   sonar:
     name: SonarCloud

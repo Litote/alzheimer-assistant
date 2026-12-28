@@ -15,7 +15,13 @@ jobs:
       pull-requests: read
     uses: Litote/ci/.github/workflows/dependabot-auto-merge.yml@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
     with:
-      ecosystems: pub
+      # npm stays manual: the Firebase CLI runs with the distribution secrets and no check of the PR runs it.
+      ecosystems: gradle,pub
+      # Gradle plugins that run in the build without being called: they stay manual.
+      exclude-dependencies: >-
+        org.jetbrains.kotlin.*,
+        org.sonarqube*,
+        sonarqube
     secrets:
       RELEASE_PLEASE_APP_ID: ${{ secrets.RELEASE_PLEASE_APP_ID }}
       RELEASE_PLEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_PLEASE_APP_PRIVATE_KEY }}
