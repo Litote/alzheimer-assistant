@@ -34,7 +34,8 @@ updates:
 
   # ── Firebase CLI (front-android-distribution workflow) ──────────────────────
   - package-ecosystem: npm
-    directory: /.github/firebase-tools
+    # Not under .github/: GitHub rejected the Dependabot pull requests when this folder was there
+    directory: /tools/firebase
     schedule:
       interval: weekly
       day: monday
@@ -46,3 +47,16 @@ updates:
     labels:
       - dependencies
       - github-actions
+
+  # ── Gradle (root build: SonarQube; Android build: AGP, Kotlin) ──────────────
+  - package-ecosystem: gradle
+    directories:
+      - /
+      - /front/android
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    labels:
+      - dependencies
